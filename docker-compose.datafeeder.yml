@@ -45,6 +45,9 @@ services:
     image: georchestra/datafeeder-python-frontend:latest
     environment:
       - ENABLE_GEORCHESTRA_HEADER=true
+      - CONFIG_DIRECTORY_OVERRIDE=/etc/georchestra/geonetwork-ui/conf
+    volumes:
+      - ./config:/etc/georchestra
     ports:
       - "8888:8080"
 
