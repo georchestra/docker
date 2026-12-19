@@ -10,6 +10,7 @@ x-datafeeder-common:
     - ./envs/.envs-ldap
     - ./envs/.envs-hosts
     - ./envs/.envs-database-georchestra
+    - ./envs/.envs-database-datafeeder
   depends_on:
     &datafeeder-common-depends-on
     database:
@@ -19,13 +20,9 @@ x-datafeeder-common:
     redis:
       condition: service_healthy
 
-x-datafeeder-celery-env:
-  &datafeeder-celery-env
+x-datafeeder-env:
+  &datafeeder-env
   DATADIR: /etc/georchestra
-  TASK_EXECUTOR: CELERY
-  CELERY_BROKER_URL: redis://redis:6379/0
-  CELERY_RESULT_BACKEND: redis://redis:6379/0
-  BACKEND_INTERNAL_URL: http://datafeeder-backend:8000
 
 services:
 
@@ -55,7 +52,7 @@ services:
     <<: *datafeeder-common
     image: georchestra/datafeeder-python-backend:latest
     environment:
-      <<: *datafeeder-celery-env
+      <<: *datafeeder-env
       DEBUG: "true"
 
   datafeeder-celery-worker:
@@ -63,7 +60,7 @@ services:
     image: georchestra/datafeeder-python-backend:latest-celery-executor
     restart: always
     environment:
-      <<: *datafeeder-celery-env
+      <<: *datafeeder-env
 
   datafeeder-celery-beat:
     <<: *datafeeder-common
@@ -71,7 +68,7 @@ services:
     restart: always
     command: ["/app/.venv/bin/celery", "-A", "src.services.executors.celery_app", "beat", "--loglevel=INFO", "--schedule=/tmp/celerybeat-schedule"]
     environment:
-      <<: *datafeeder-celery-env
+      <<: *datafeeder-env
 
   redis:
     image: redis:8-alpine
