@@ -42,7 +42,7 @@ services:
         target: /docker-entrypoint-initdb.d/init.sql
 
   datafeeder-frontend:
-    image: georchestra/datafeeder-python-frontend:latest
+    image: georchestra/datafeeder-python-frontend:2.2.0
     environment:
       - ENABLE_GEORCHESTRA_HEADER=true
       - CONFIG_DIRECTORY_OVERRIDE=/etc/georchestra/geonetwork-ui/conf
@@ -53,7 +53,7 @@ services:
 
   datafeeder-backend:
     <<: *datafeeder-common
-    image: georchestra/datafeeder-python-backend:latest
+    image: georchestra/datafeeder-python-backend:2.2.0
     environment:
       <<: *datafeeder-env
       DEBUG: "true"
