@@ -173,6 +173,12 @@ In order to have Kibana up and running, you will need to:
 3. Enable kibana server with `scale: 1` in `docker-compose.yml`.
 4. Start Kibana with `docker compose up -d kibana`.
 
+## Datafeeder
+
+Uncomment the `include` at the top of `docker-compose.yml` to enable [Datafeeder](https://github.com/georchestra/datafeeder), at https://georchestra-127-0-0-1.nip.io/dataset/.
+Ingestions run in a Celery worker, and scheduled ones in Celery beat, with Redis as broker: no Airflow.
+Its configuration is in `config/datafeeder/datafeeder.env`, and its colors in `config/geonetwork-ui/conf/default.toml`.
+
 ## Building
 
 Images used in the current composition are pulled from docker hub, which means they've been compiled by [github actions](https://github.com/georchestra/georchestra/actions).
