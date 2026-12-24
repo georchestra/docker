@@ -60,14 +60,14 @@ services:
 
   datafeeder-celery-worker:
     <<: *datafeeder-common
-    image: georchestra/datafeeder-python-backend:latest-celery-executor
+    image: georchestra/datafeeder-python-backend:2.2.0-celery-executor
     restart: always
     environment:
       <<: *datafeeder-env
 
   datafeeder-celery-beat:
     <<: *datafeeder-common
-    image: georchestra/datafeeder-python-backend:latest-celery-executor
+    image: georchestra/datafeeder-python-backend:2.2.0-celery-executor
     restart: always
     command: ["/app/.venv/bin/celery", "-A", "src.services.executors.celery_app", "beat", "--loglevel=INFO", "--schedule=/tmp/celerybeat-schedule"]
     environment:
